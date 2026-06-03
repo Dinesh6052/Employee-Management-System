@@ -1,0 +1,45 @@
+package com.demo;
+
+import java.io.IOException;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+@WebServlet("/SaveEmployeeServlet")
+public class SaveEmployeeServlet extends HttpServlet {
+
+	@Override
+	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		Employee e = new Employee();
+
+        e.setPhoto(req.getParameter("photo"));
+        e.setEmpName(req.getParameter("empName"));
+        e.setAge(Integer.parseInt(req.getParameter("age")));
+        e.setEmail(req.getParameter("email"));
+        e.setPassword(req.getParameter("password"));
+        e.setMobile(req.getParameter("mobile"));
+        e.setGender(req.getParameter("gender"));
+        e.setDepartment(req.getParameter("department"));
+        e.setDesignation(req.getParameter("designation"));
+        e.setSalary(Double.parseDouble(req.getParameter("salary")));
+        e.setJoiningDate(req.getParameter("joiningDate"));
+        e.setCountry(req.getParameter("country"));
+        e.setState(req.getParameter("state"));
+        e.setCity(req.getParameter("city"));
+        e.setVillage(req.getParameter("village"));
+
+        int status = EmployeeDAO.save(e);
+
+        if (status > 0) {
+        	System.out.println("Data Inserted");
+            resp.sendRedirect("index");
+            
+        } else {
+            resp.getWriter().println("Employee not saved");
+        }
+	}
+
+}

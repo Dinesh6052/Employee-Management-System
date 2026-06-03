@@ -1,0 +1,38 @@
+package com.demo;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@Controller
+public class EmployeeController {
+
+	 @Autowired
+	    EmployeeDAO dao;
+
+	    @RequestMapping("/")
+	    public String home() {
+	        return "index";
+	    }
+	    @RequestMapping("/index")
+	    public String indexback() {
+	        return "index";
+	    }
+	    
+
+	    @RequestMapping("/add-employee")
+	    public String addEmployeeForm() {
+	        return "add-employee";
+	    }
+	    
+	    @RequestMapping("/view-employees")
+	    public String viewEmployeeForm() {
+	        return "view-employees";
+	    }
+	    
+	    @RequestMapping("/edit-employee")
+	    public String editEmployeeForm() {
+	        return "edit-employee";
+	    }    
+	    
+}

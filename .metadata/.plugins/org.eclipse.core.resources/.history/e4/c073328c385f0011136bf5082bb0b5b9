@@ -1,0 +1,94 @@
+:root {
+    --bg-color: #e9e6e2;
+    --main-bg: #f8f8f8;
+    --card-bg: #ffffff;
+    --text-color: #222222;
+    --muted-color: #777777;
+    --primary-color: #ff6848;
+    --primary-hover: #ef5738;
+    --border-color: #eeeeee;
+}
+
+/* Dark Theme */
+body.dark-theme {
+    --bg-color: #121212;
+    --main-bg: #1e1e1e;
+    --card-bg: #2a2a2a;
+    --text-color: #ffffff;
+    --muted-color: #bbbbbb;
+    --primary-color: #ff6848;
+    --primary-hover: #ff7d63;
+    --border-color: #333333;
+}
+
+/* Blue Theme */
+body.blue-theme {
+    --bg-color: #eaf2ff;
+    --main-bg: #f7fbff;
+    --card-bg: #ffffff;
+    --text-color: #1d2b4f;
+    --muted-color: #60708f;
+    --primary-color: #356dff;
+    --primary-hover: #1f55df;
+    --border-color: #dce7ff;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+}
+
+.main-wrapper {
+    background: var(--main-bg);
+}
+
+.top-navbar,
+.footer,
+.info-card,
+.dashboard-card,
+.stats-card,
+.modal-content {
+    background: var(--card-bg) !important;
+    color: var(--text-color);
+}
+
+.nav-link,
+.hero-text,
+.text-muted,
+.card-small-text,
+.dashboard-card p,
+.footer {
+    color: var(--muted-color) !important;
+}
+
+.hero-title,
+.section-title,
+.dashboard-card h3,
+.info-card h4,
+.info-card h5 {
+    color: var(--text-color);
+}
+
+.top-navbar {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.footer {
+    border-top: 1px solid var(--border-color);
+}
+
+.btn-orange {
+    background: var(--primary-color);
+    color: #fff;
+}
+
+.btn-orange:hover {
+    background: var(--primary-hover);
+    color: #fff;
+}
+
+.nav-link.active,
+.employee-profile-btn:hover strong {
+    color: var(--primary-color) !important;
+}

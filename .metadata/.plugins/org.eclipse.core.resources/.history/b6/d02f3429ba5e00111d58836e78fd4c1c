@@ -1,0 +1,61 @@
+package com.demo;
+
+import java.util.List;
+
+import javax.servlet.http.HttpSession;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@Controller
+public class EmployeeController {
+
+	 private EmployeeDAO dao = new EmployeeDAO();
+
+	    @GetMapping("/index")
+	    public String home(Model model) {
+	        List<Employee> list = dao.getAllEmployees();
+	        model.addAttribute("totalEmployees", list.size());
+	        return "index";
+	    }
+	    
+	    @GetMapping({"/", "/add-employee"})
+	    public String addEmployeePage() {
+	        return "add-employee";
+	    }
+
+	    @GetMapping("/employee-login")
+	    public String login() {
+	        return "employee-login";
+	    }
+
+	    @GetMapping("/employee-dashboard")
+	    public String dashboard() {
+	        return "employee-dashboard";
+	    }
+
+	    @GetMapping("/employee-edit-profile")
+	    public String editProfile() {
+	        return "employee-edit-profile";
+	    }
+
+	    @GetMapping("/view-employees")
+	    public String viewEmployees() {
+	        return "view-employees";
+	    }
+
+	    @GetMapping("/edit-employee")
+	    public String editEmployeePage() {
+	        return "edit-employee";
+	    }
+
+	    @GetMapping("/logout")
+	    public String logout(HttpSession session) {
+	        if (session != null) {
+	            session.invalidate();
+	        }
+	        return "redirect:/employee-login";
+	    }
+    
+}

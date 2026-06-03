@@ -1,0 +1,70 @@
+package com.demo;
+
+import java.io.IOException;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+@WebServlet("/SaveEmployeeServlet")
+public class SaveEmployeeServlet extends HttpServlet {
+
+	@Override
+	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		 Employee e = new Employee();
+
+	        e.setPhoto(req.getParameter("photo"));
+	        e.setEmpName(req.getParameter("empName"));
+
+	        // Age safe parsing
+	        String ageStr = req.getParameter("age");
+
+	        if (ageStr == null || ageStr.trim().isEmpty()) {
+	            e.setAge(0);
+	        } else {
+	            e.setAge(Integer.parseInt(ageStr));
+	        }
+
+	        String email = req.getParameter("email");
+
+	        // Check duplicate email
+	        if (EmployeeDAO.emailExists(email)) {
+	            resp.sendRedirect("add-employee?msg=email_exists");
+	            return;
+	        }
+
+	        e.setEmail(email);
+	        e.setPassword(req.getParameter("password"));
+	        e.setMobile(req.getParameter("mobile"));
+	        e.setGender(req.getParameter("gender"));
+	        e.setDepartment(req.getParameter("department"));
+	        e.setDesignation(req.getParameter("designation"));
+
+	        // Salary safe parsing
+	        String salaryStr = req.getParameter("salary");
+
+	        if (salaryStr == null || salaryStr.trim().isEmpty()) {
+	            e.setSalary(0.0);
+	        } else {
+	            e.setSalary(Double.parseDouble(salaryStr));
+	        }
+
+	        e.setJoiningDate(req.getParameter("joiningDate"));
+	        e.setCountry(req.getParameter("country"));
+	        e.setState(req.getParameter("state"));
+	        e.setCity(req.getParameter("city"));
+	        e.setVillage(req.getParameter("village"));
+
+	        int status = EmployeeDAO.save(e);
+
+	        if (status > 0) {
+	            System.out.println("Data Inserted");
+	            resp.sendRedirect("view-employees");
+	        } else {
+	            resp.sendRedirect("add-employee?msg=failed");
+	        }
+	}
+
+}

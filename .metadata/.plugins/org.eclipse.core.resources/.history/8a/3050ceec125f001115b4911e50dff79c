@@ -1,0 +1,44 @@
+<%@ page import="com.demo.Admin" %>
+<%@ page isELIgnored="false" %>
+
+<%
+    Admin admin = (Admin) session.getAttribute("admin");
+    if (admin == null) {
+        response.sendRedirect("admin-login?msg=invalid");
+        return;
+    }
+%>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand" href="admin-dashboard">Admin Dashboard</a>
+        <div>
+            <a href="view-employees" class="btn btn-light btn-sm">View Employees</a>
+            <a href="add-employee" class="btn btn-warning btn-sm">Add Employee</a>
+            <a href="admin-logout" class="btn btn-danger btn-sm">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="card shadow border-0">
+        <div class="card-body p-4">
+            <h3>Welcome, <%= admin.getAdminName() %></h3>
+            <p class="mb-1"><b>Email:</b> <%= admin.getEmail() %></p>
+            <p class="mb-1"><b>Role:</b> <%= admin.getRole() %></p>
+            <p class="text-muted mt-3">You can manage employee records from this dashboard.</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

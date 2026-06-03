@@ -1,0 +1,62 @@
+package com.demo;
+
+import java.util.List;
+
+import javax.servlet.http.HttpSession;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@Controller
+public class EmployeeController {
+
+    EmployeeDAO dao = new EmployeeDAO();
+
+    @GetMapping("/")
+    public String register() {
+    	return "add-employee";
+    }
+    @GetMapping("/index")
+    public String home(Model model) {
+        List<Employee> list = dao.getAllEmployees();
+        model.addAttribute("totalEmployees", list.size());
+        return "index";
+    }
+    
+    @GetMapping("/employee-login")
+    public String login() {
+    	return "employee-login";
+    }
+    
+    @GetMapping("/employee-dashboard")
+    public String dashboard() {
+    	return "employee-dashboard";
+    }
+    
+    @GetMapping("/logout")
+    public String logout(HttpSession session) {
+        session.invalidate();
+        return "redirect:/login";
+    }
+    
+    
+
+//    @GetMapping("/add-employee")
+//    public String addEmployeePage() {
+//        return "add-employee";
+//    }
+//
+//    @GetMapping("/view-employees")
+//    public String viewEmployees(Model model) {
+//        List<Employee> list = dao.getAllEmployees();
+//        model.addAttribute("list", list);
+//        return "view-employees";
+//    }
+//    
+//    @GetMapping("/edit-employee")
+//    public String editEmployeePage() {
+//        return "edit-employee";
+//    }
+    
+}

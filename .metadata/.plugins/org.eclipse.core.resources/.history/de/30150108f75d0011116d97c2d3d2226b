@@ -1,0 +1,449 @@
+<%@ page import="java.util.List" %>
+<%@ page import="com.demo.Employee" %>
+<%@ page import="com.demo.EmployeeDAO" %>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Employees</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f4f6;
+            font-family: Arial, sans-serif;
+        }
+        .main-wrapper {
+            background: #ffffff;
+            margin: 25px;
+            border-radius: 25px;
+            min-height: 90vh;
+            padding: 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .top-navbar {
+            height: 70px;
+            border-bottom: 1px solid #eeeeee;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 35px;
+        }
+
+      
+
+    
+        .profile-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .profile-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 10px;
+            background: #8b6cff;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .content-section {
+            padding: 40px 85px;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #222;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-add {
+            background: #ff6847;
+            color: white;
+            border-radius: 25px;
+            padding: 10px 22px;
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-add:hover {
+            background: #f25432;
+            color: white;
+        }
+
+        .table-card {
+            margin-top: 28px;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e8e8e8;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.04);
+                overflow: visible;
+        }
+
+        .table-toolbar {
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 22px;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+      .search-box {
+    width: 450px;
+    overflow: hidden;
+}
+
+.input-icon {
+    position: relative;
+    flex: 1;
+}
+
+.input-icon i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #777;
+    font-size: 16px;
+}
+
+.input-icon input {
+    padding-left: 42px;
+    border: none;
+    box-shadow: none;
+    height: 42px;
+}
+
+.input-icon input:focus {
+    box-shadow: none;
+    border: none;
+}
+.search-box .btn:focus{
+	box-shadow: none;
+    border: none;
+}
+
+        .toolbar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .small-filter {
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 7px;
+            padding: 8px 12px;
+            font-size: 13px;
+            color: #333;
+        }
+
+        .employee-table {
+            margin-bottom: 0;
+            font-size: 13px;
+        }
+
+        .employee-table thead th {
+            background: #fafafa;
+            color: #666;
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 700;
+            padding: 15px 14px;
+            border-bottom: 1px solid #eeeeee;
+            white-space: nowrap;
+        }
+
+        .employee-table tbody td {
+            padding: 15px 14px;
+            
+            color: #333;
+            border-bottom: 1px solid #eeeeee;
+            
+        }
+
+        .employee-name {
+            font-weight: 700;
+            color: #222;
+        }
+
+        .photo-box {
+            width: 35px;
+            height: 35px;
+            border-radius: 10px;
+            background: #f1f1f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+            font-size: 16px;
+        }
+
+        .badge-dept {
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .dept-it {
+            background: #e6fff4;
+            color: #0a9b65;
+        }
+
+        .dept-hr {
+            background: #f4ecff;
+            color: #874dff;
+        }
+
+        .dept-finance {
+            background: #fff4df;
+            color: #c47a00;
+        }
+
+        .dept-sales {
+            background: #eaf7ff;
+            color: #008ac2;
+        }
+
+        .dept-other {
+            background: #eeeeee;
+            color: #666;
+        }
+
+        .icon-btn {
+            color: #666;
+            text-decoration: none;
+            font-size: 17px;
+            margin: 0 6px;
+        }
+
+        .icon-btn:hover {
+            color: #ff6847;
+        }
+
+        .footer-pagination {
+            height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 22px;
+            font-size: 13px;
+        }
+
+        .page-number {
+            border: 1px solid #eee;
+            padding: 6px 10px;
+            border-radius: 5px;
+            margin: 0 2px;
+            color: #555;
+            text-decoration: none;
+        }
+
+        .page-number.active {
+            background: #f7f7f7;
+            font-weight: bold;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-wrapper">
+
+    <!-- Top Navbar -->
+    <div class="top-navbar">
+        <div class="nav-left">
+       
+        </div>
+
+        <div class="profile-box ">
+            <i class="bi bi-search"></i>
+            <i class="bi bi-bell"></i>
+
+            <div class="profile-icon">DP</div>
+
+            <div>
+                <div style="font-weight:700; font-size:13px;">Employee System</div>
+                <div style="font-size:12px; color:#777;">Admin Panel</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content-section">
+
+        <div class="d-flex justify-content-between align-items-center">
+            <h2 class="page-title">Employee Management System</h2>
+
+            <div class="action-buttons">
+                <a href="add-employee" class="btn-add">
+                    + Add Employee
+                </a>
+            </div>
+        </div>
+
+        <div class="table-card">
+
+            <!-- Table Toolbar -->
+           <div class="table-toolbar">
+
+<div class="search-box d-flex align-items-center shadow-lg bg-body-secondary rounded">
+    
+    <div class="input-icon border-end-0">
+        <i class="bi bi-search"></i>
+        <input class="form-control bg-body-secondary" 
+               type="text" 
+               placeholder="Search Employee Details...">
+    </div>
+
+    <button type="button" class="btn bg-body-secondary border-start-0">
+        Search
+    </button>
+    
+    				 <div>
+                    <b>Showing <%= list.size() %></b> employee records
+                </div>
+
+</div>
+
+
+
+</div>
+
+            <div class="table-responsive">
+                <table class="table employee-table">
+
+                    <thead>
+                        <tr>
+                        	<th class="text-center">Emp_ID</th>
+                            <th class="text-center">Photo</th>
+                            <th class="text-center">Employee Name </th>
+                            <th class="text-center">Joining Date</th>
+                            <th class="text-center">Designation </th>
+                            <th class="text-center">Department </th>
+                            <th class="text-center">Email</th>
+                            <th class="text-center">Mobile</th>
+                            <th class="text-center">Salary</th>
+                            <th class="text-center">Address</th>
+                            <th class="text-center">Edit</th>
+                            <th class="text-center">Delete</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <%
+                        List<Employee> list = EmployeeDAO.getAllEmployees();
+
+                        for (Employee e : list) {
+
+                            String deptClass = "dept-other";
+
+                            if (e.getDepartment() != null) {
+                                if (e.getDepartment().equalsIgnoreCase("IT")) {
+                                    deptClass = "dept-it";
+                                } else if (e.getDepartment().equalsIgnoreCase("HR")) {
+                                    deptClass = "dept-hr";
+                                } else if (e.getDepartment().equalsIgnoreCase("Finance")) {
+                                    deptClass = "dept-finance";
+                                } else if (e.getDepartment().equalsIgnoreCase("Sales")) {
+                                    deptClass = "dept-sales";
+                                }
+                            }
+                    %>
+
+                        <tr>
+                        		<td class="text-center">
+                        		<%= e.getEmpId() %>
+                       			</td>
+
+                            <td class="text-center">
+                                <div class="photo-box">
+                                    <i class="bi bi-person"></i>
+                                </div>
+                            </td>
+
+                            <td class="text-center">
+                                <span class="employee-name"><%= e.getEmpName() %></span>
+                            </td>
+
+                            <td class="text-center">
+                                <%= e.getJoiningDate() %>
+                            </td>
+
+                            <td class="text-center">
+                                <%= e.getDesignation() %>
+                            </td>
+
+                            <td class="text-center">
+                                <%= e.getDepartment() %>
+                            </td>
+
+                            <td class="text-center">
+                                <%= e.getEmail() %>
+                            </td>
+
+                            <td class="text-center">
+                                <%= e.getMobile() %>
+                            </td>
+
+                            <td class="text-center">
+                                <%= e.getSalary() %>
+                            </td>
+
+                            <td class="text-center">
+                                <%= e.getVillage() %>, <%= e.getCity() %>, <%= e.getState() %> <%= e.getCountry() %>
+                            </td>
+
+                            <td class="text-center">
+                                <a href="edit-employee?id=<%= e.getEmpId() %>" class="icon-btn" title="Edit">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                            </td>
+                            <td class="text-center">
+                            	 <a href="DeleteEmployeeServlet?id=<%= e.getEmpId() %>"
+                                   class="icon-btn"
+                                   title="Delete"
+                                   onclick="return confirm('Are you sure you want to delete this employee?')">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                           	</td>
+                        </tr>
+
+                    <%
+                        }
+                    %>
+
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

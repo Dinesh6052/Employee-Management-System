@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Management System</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #e9e6e2;
+            font-family: Arial, sans-serif;
+        }
+
+        .main-wrapper {
+            background: #f8f8f8;
+            margin: 20px;
+            border-radius: 22px;
+            min-height: 95vh;
+            overflow: hidden;
+        }
+
+        .top-navbar {
+            background: #ffffff;
+            height: 70px;
+            border-bottom: 1px solid #eeeeee;
+            padding: 0 45px;
+        }
+
+        .brand-logo {
+            font-weight: 800;
+            font-size: 22px;
+            color: #222;
+        }
+
+        .nav-link {
+            color: #777;
+            font-weight: 500;
+            margin-left: 20px;
+        }
+
+        .nav-link.active {
+            color: #ff6848;
+        }
+
+        .hero-section {
+            padding: 70px 90px 40px;
+        }
+
+        .hero-title {
+            font-size: 45px;
+            font-weight: 800;
+            color: #222;
+        }
+
+        .hero-text {
+            color: #777;
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 620px;
+        }
+
+        .btn-orange {
+            background: #ff6848;
+            color: #fff;
+            border-radius: 30px;
+            padding: 13px 25px;
+            border: none;
+            font-weight: 600;
+        }
+
+        .btn-orange:hover {
+            background: #ef5738;
+            color: #fff;
+        }
+
+        .btn-outline-custom {
+            border: 1px solid #ddd;
+            background: #fff;
+            color: #222;
+            border-radius: 30px;
+            padding: 13px 25px;
+            font-weight: 600;
+        }
+
+        .info-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            height: 100%;
+            transition: 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .icon-box {
+            width: 55px;
+            height: 55px;
+            border-radius: 14px;
+            background: #fff0ec;
+            color: #ff6848;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 20px;
+        }
+
+        .stats-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .stats-card h3 {
+            font-weight: 800;
+            color: #222;
+        }
+
+        .stats-card p {
+            color: #777;
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-weight: 800;
+            color: #222;
+        }
+
+        .footer {
+            padding: 25px;
+            text-align: center;
+            color: #777;
+            border-top: 1px solid #eee;
+            background: #fff;
+            margin-top: 50px;
+        }
+
+        .user-avatar {
+            width: 38px;
+            height: 38px;
+            background: #8b6df6;
+            color: #fff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-wrapper">
+
+    <!-- Navbar -->
+    <nav class="top-navbar d-flex align-items-center justify-content-between">
+
+        <div class="brand-logo">
+            <i class="bi bi-building-check me-2 text-danger"></i>
+            EmployeeMS
+        </div>
+
+        <div class="d-flex align-items-center">
+            <a href="index.jsp" class="nav-link active">
+                <i class="bi bi-house-door me-1"></i> Home
+            </a>
+
+            <a href="add-employee" class="nav-link">
+                <i class="bi bi-person-plus me-1"></i> Add Employee
+            </a>
+
+            <a href="view-employees" class="nav-link">
+                <i class="bi bi-people me-1"></i> View Employees
+            </a>
+
+            <a href="#" class="nav-link">
+                <i class="bi bi-bar-chart me-1"></i> Contact
+            </a>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+            <i class="bi bi-search fs-5"></i>
+            <i class="bi bi-bell fs-5"></i>
+
+            <div class="user-avatar">DP</div>
+
+            <div>
+                <strong>Dinesh Patil</strong><br>
+                <small class="text-muted">Admin</small>
+            </div>
+        </div>
+
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="row align-items-center">
+
+            <div class="col-md-7">
+                <h1 class="hero-title">
+                    Employee Management System
+                </h1>
+
+                <p class="hero-text mt-3">
+                    Manage employee records easily with a clean and modern dashboard.
+                    You can add new employees, view employee details, update records,
+                    and manage employee information like name, email, mobile, department,
+                    designation, salary, joining date, and address.
+                </p>
+
+                <div class="mt-4">
+                    <a href="add-employee" class="btn btn-orange me-2">
+                        <i class="bi bi-plus-circle me-1"></i>
+                        Add Employee
+                    </a>
+
+                    <a href="view-employees" class="btn btn-outline-custom">
+                        <i class="bi bi-eye me-1"></i>
+                        View Employees
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-5 mt-5 mt-md-0">
+                <div class="info-card">
+                    <h4 class="fw-bold mb-3">System Information</h4>
+
+                    <p class="text-muted">
+                        This project is created to store and manage employee data in a simple way.
+                        It helps admin users handle employee details from one place.
+                    </p>
+
+                    <hr>
+
+                    <p><strong>Project Name:</strong> Employee Management System</p>
+                    <p><strong>Technology:</strong> Java, Servlet/JSP, Bootstrap, MySQL</p>
+                    <p><strong>Module:</strong> Add, View, Update, Delete Employee</p>
+                    <p><strong>User Role:</strong> Admin</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <div class="container px-5">
+        <div class="row g-4">
+
+            <div class="col-md-3">
+                <div class="stats-card">
+                     <h3>${totalEmployees}</h3>
+                <p>Total Employees</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <h3>5+</h3>
+                    <p>Departments</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <h3>10+</h3>
+                    <p>Active Staff</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <h3>100%</h3>
+                    <p>Data Managed</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="container px-5 mt-5">
+        <h2 class="section-title mb-4">Main Features</h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="info-card">
+                    <div class="icon-box">
+                        <i class="bi bi-person-plus"></i>
+                    </div>
+
+                    <h5 class="fw-bold">Add Employee</h5>
+                    <p class="text-muted">
+                        Add employee details like photo, name, age, email, mobile,
+                        gender, department, designation, salary, and joining date.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-card">
+                    <div class="icon-box">
+                        <i class="bi bi-table"></i>
+                    </div>
+
+                    <h5 class="fw-bold">View Employee</h5>
+                    <p class="text-muted">
+                        Display all employee records in a clean table format.
+                        Admin can easily search and check employee information.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-card">
+                    <div class="icon-box">
+                        <i class="bi bi-pencil-square"></i>
+                    </div>
+
+                    <h5 class="fw-bold">Update Employee</h5>
+                    <p class="text-muted">
+                        Update existing employee details whenever information changes,
+                        such as salary, designation, mobile number, or address.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-card">
+                    <div class="icon-box">
+                        <i class="bi bi-trash"></i>
+                    </div>
+
+                    <h5 class="fw-bold">Delete Employee</h5>
+                    <p class="text-muted">
+                        Remove employee records from the system when an employee leaves
+                        the company or the data is no longer required.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-card">
+                    <div class="icon-box">
+                        <i class="bi bi-search"></i>
+                    </div>
+
+                    <h5 class="fw-bold">Search Records</h5>
+                    <p class="text-muted">
+                        Search employee records quickly by employee name, department,
+                        designation, email, or mobile number.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-card">
+                    <div class="icon-box">
+                        <i class="bi bi-database-check"></i>
+                    </div>
+
+                    <h5 class="fw-bold">Database Management</h5>
+                    <p class="text-muted">
+                        Employee records are stored in MySQL database and managed
+                        using backend Java Servlet/JSP logic.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <small>
+            © 2026 Employee Management System | Designed by Dinesh Patil
+        </small>
+    </div>
+
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

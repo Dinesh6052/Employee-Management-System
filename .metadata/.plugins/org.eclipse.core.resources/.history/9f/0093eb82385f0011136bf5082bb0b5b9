@@ -1,0 +1,12 @@
+document.addEventListener("DOMContentLoaded", function () {
+    let savedTheme = localStorage.getItem("websiteTheme");
+
+    if (savedTheme) {
+        document.body.className = savedTheme;
+    }
+});
+
+function changeTheme(themeName) {
+    document.body.className = themeName;
+    localStorage.setItem("websiteTheme", themeName);
+}

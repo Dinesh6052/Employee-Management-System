@@ -1,0 +1,52 @@
+package com.demo;
+
+import java.io.IOException;
+
+import javax.net.ssl.HttpsURLConnection;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+@WebServlet("/AdminRegisterServlet")
+public class AdminRegisterServlet extends HttpServlet{
+
+	@Override
+	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		 String adminName = req.getParameter("adminName");
+	        String email = req.getParameter("email");
+	        String password = req.getParameter("password");
+	        String confirmPassword = req.getParameter("confirmPassword");
+	        String mobile = req.getParameter("mobile");
+	        String role = req.getParameter("role");
+
+	        if (!password.equals(confirmPassword)) {
+	            resp.sendRedirect("admin-register.jsp?msg=password_not_match");
+	            return;
+	        }
+
+	        AdminDAO dao = new AdminDAO();
+
+	        if (dao.checkEmailExists(email)) {
+	            resp.sendRedirect("admin-register.jsp?msg=email_exists");
+	            return;
+	        }
+
+	        Admin admin = new Admin();
+	        admin.setAdminName(adminName);
+	        admin.setEmail(email);
+	        admin.setPassword(password);
+	        admin.setMobile(mobile);
+	        admin.setRole(role);
+
+	        boolean status = dao.registerAdmin(admin);
+
+	        if (status) {
+	            resp.sendRedirect("admin-register.jsp?msg=success");
+	        } else {
+	            resp.sendRedirect("admin-register.jsp?msg=error");
+	        }
+	}
+	
+}

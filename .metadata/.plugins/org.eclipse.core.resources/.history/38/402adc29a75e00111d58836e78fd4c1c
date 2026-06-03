@@ -1,0 +1,33 @@
+package com.demo;
+
+import java.io.IOException;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+@WebServlet("/EmployeeLoginServlet")
+public class EmployeeLoginServlet extends HttpServlet {
+
+	@Override
+	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		 String email = request.getParameter("email");
+	        String password = request.getParameter("password");
+
+	        Employee e = EmployeeDAO.login(email, password);
+
+	        if (e != null) {
+	            HttpSession session = request.getSession();
+
+	            session.setAttribute("employee", e);
+	            session.setAttribute("employeeName", e.getEmpName());
+	            session.setAttribute("employeeEmail", e.getEmail());
+
+	            response.sendRedirect("employee-dashboard.jsp");
+	        } else {
+	            response.sendRedirect("employee-login.jsp?msg=invalid");
+	        }
+	}
+}
